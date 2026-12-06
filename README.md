@@ -54,6 +54,7 @@ computer-vision-portfolio-app/
 ├── venv/                       # Local virtual environment (not committed)
 ├── core/                       # Django project configuration
 ├── web/                        # Django app, templates, static assets, views
+├── docs/                       # Local documentation using MKDocs
 ├── opencv/                     # Reusable OpenCV algorithm modules
 │   ├── basic/
 │   ├── histogram/
@@ -181,6 +182,16 @@ python manage.py runserver
 ```
 
 Open `http://127.0.0.1:8000/` in a browser.
+
+### 7. Run the documentation server
+
+```bash
+mkdocs serve -a 127.0.0.1:9001
+```
+
+Open `http://127.0.0.1:9001/` in a browser.
+
+This generates the static site in `site/`. Add `site/` to `.gitignore` if you do not want built documentation artifacts committed to the repository.
 
 ## Tailwind CSS
 

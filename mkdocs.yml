@@ -1,0 +1,71 @@
+site_name: Computer Vision Portfolio App
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Overview: README.md
+  - 01. Product:
+      - Product Scope: 01-product/PRODUCT-SCOPE.md
+      - PRD: 01-product/PRD.md
+      - Business Rules: 01-product/BUSINESS-RULES.md
+  - 02. Requirements:
+      - SRS: 02-requirements/SRS.md
+      - Functional Requirements: 02-requirements/FUNCTIONAL-REQUIREMENTS.md
+      - Non-Functional Requirements: 02-requirements/NON-FUNCTIONAL-REQUIREMENTS.md
+      - Use Cases: 02-requirements/USE-CASES.md
+  - 03. Architecture:
+      - System Context: 03-architecture/SYSTEM-CONTEXT.md
+      - System Architecture: 03-architecture/SYSTEM-ARCHITECTURE.md
+      - Component Diagram: 03-architecture/COMPONENT-DIAGRAM.md
+      - Database ERD: 03-architecture/DATABASE-ERD.md
+      - Sequence Diagrams: 03-architecture/SEQUENCE-DIAGRAMS.md
+  - 04. API:
+      - API Contract: 04-api/API_CONTRACT.md
+  - 05. Testing:
+      - Test Strategy: 05-testing/TEST-STRATEGY.md
+      - Test Plan: 05-testing/TEST-PLAN.md
+      - Test Cases: 05-testing/TEST-CASE.md
+      - Requirement Traceability: 05-testing/REQUIREMENT_TRACEABILITY.md
+  - 06. Project Management:
+      - Epics: 06-project-management/EPICS.md
+      - User Stories: 06-project-management/USER-STORIES.md
+      - Technical Debt: 06-project-management/TECHNICAL-DEBT.md
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+extra:
+  consent:
+    title: Cookie consent
+    description: >- 
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+

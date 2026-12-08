@@ -15,6 +15,7 @@ from django.conf import settings
 
 from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
+from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
 from opencv.transformation.scaling import scale_image
 
@@ -198,9 +199,40 @@ def process_gaussian_filter(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_clahe(image: np.ndarray, data) -> ProcessingOutcome:
+    """Apply CLAHE with a validated clip limit and tile grid."""
+    clip_limit = validate_float(
+        data.get("clip_limit") or "2.0",
+        name="Clip limit",
+        minimum=1.0,
+        maximum=10.0,
+    )
+    tile_grid_size = validate_int(
+        data.get("tile_grid_size") or "8",
+        name="Tile grid size",
+        minimum=1,
+        maximum=16,
+    )
+
+    enhanced = apply_clahe(
+        image,
+        clip_limit=clip_limit,
+        tile_grid_size=tile_grid_size,
+    )
+    return ProcessingOutcome(
+        image=enhanced,
+        caption=(
+            f"CLAHE with clip limit {clip_limit:g} and a "
+            f"{tile_grid_size}x{tile_grid_size} tile grid, applied to "
+            "the luminance channel."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
     ("transformation", "scaling"): process_scaling,
     ("filter", "gaussian-filter"): process_gaussian_filter,
+    ("enhancement", "clahe"): process_clahe,
 }

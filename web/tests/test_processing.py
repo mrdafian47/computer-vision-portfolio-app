@@ -235,6 +235,51 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_clahe_with_clip_limit_and_tile_grid(self):
+        response = self.client.post(
+            process_url("enhancement", "clahe"),
+            {
+                "image": uploaded_image(),
+                "clip_limit": "3",
+                "tile_grid_size": "4",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("3", caption)
+        self.assertIn("4x4", caption)
+
+    def test_clahe_defaults(self):
+        response = self.client.post(
+            process_url("enhancement", "clahe"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("2", caption)
+        self.assertIn("8x8", caption)
+
+    def test_clahe_rejects_out_of_range_clip_limit(self):
+        response = self.client.post(
+            process_url("enhancement", "clahe"),
+            {"image": uploaded_image(), "clip_limit": "11"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_clahe_rejects_out_of_range_tile_grid(self):
+        response = self.client.post(
+            process_url("enhancement", "clahe"),
+            {"image": uploaded_image(), "tile_grid_size": "17"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_clahe_rejects_non_numeric_parameter(self):
+        response = self.client.post(
+            process_url("enhancement", "clahe"),
+            {"image": uploaded_image(), "clip_limit": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

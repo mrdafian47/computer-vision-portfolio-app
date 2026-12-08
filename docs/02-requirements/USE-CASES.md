@@ -13,7 +13,7 @@
 **Precondition:** The application is available.
 
 **Main flow:** 1. Visitor opens the homepage. 2. System displays the
-eight category cards. 3. Visitor selects a card. 4. System opens the
+ten category cards. 3. Visitor selects a card. 4. System opens the
 relevant algorithm page.
 
 **Alternate flow:** If a route is unknown, Django returns a not-found

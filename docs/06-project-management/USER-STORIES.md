@@ -7,7 +7,7 @@
 As a visitor, I want to see the available computer-vision categories so
 that I can explore the portfolio.
 
-**Acceptance criteria** - Homepage displays all eight MVP categories. -
+**Acceptance criteria** - Homepage displays all ten MVP categories. -
 Each card has a clear title and short description. - Cards are keyboard
 accessible and navigate to the correct page.
 
@@ -91,7 +91,7 @@ As a learner, I want at least one working algorithm in each category so
 that I can explore a range of computer-vision techniques.
 
 **Acceptance criteria** - One algorithm is available for each of the
-eight categories. - Each algorithm has tests and a short explanation.
+ten categories. - Each algorithm has tests and a short explanation.
 
 ### US-011: Compare two images with ORB (proposed)
 

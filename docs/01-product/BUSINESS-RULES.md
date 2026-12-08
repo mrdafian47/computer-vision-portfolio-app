@@ -80,6 +80,7 @@ Portfolio App MVP.
 ## Algorithm rules
 
 -   Basic: image resize.
+-   Contour: contour detection.
 -   Histogram: grayscale histogram.
 -   Noise: Gaussian noise.
 -   Filter: Gaussian blur.
@@ -87,6 +88,7 @@ Portfolio App MVP.
 -   Detection: Haar Cascade face detection.
 -   Feature Matching: ORB feature matching.
 -   Morphology: morphological operations.
+-   Transformation: image scaling.
 
 The MVP implements one representative algorithm per category. Further
 algorithms require scope approval.

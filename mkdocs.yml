@@ -39,12 +39,12 @@ nav:
       - Database ERD: 03-architecture/DATABASE-ERD.md
       - Sequence Diagrams: 03-architecture/SEQUENCE-DIAGRAMS.md
   - 04. API:
-      - API Contract: 04-api/API_CONTRACT.md
+      - API Contract: 04-api/API-CONTRACT.md
   - 05. Testing:
       - Test Strategy: 05-testing/TEST-STRATEGY.md
       - Test Plan: 05-testing/TEST-PLAN.md
       - Test Cases: 05-testing/TEST-CASE.md
-      - Requirement Traceability: 05-testing/REQUIREMENT_TRACEABILITY.md
+      - Requirement Traceability: 05-testing/REQUIREMENT-TRACEABILITY.md
   - 06. Project Management:
       - Epics: 06-project-management/EPICS.md
       - User Stories: 06-project-management/USER-STORIES.md

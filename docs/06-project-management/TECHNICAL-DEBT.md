@@ -30,9 +30,10 @@ defects; they are decisions or risks to resolve during implementation.
                                                                               include setup
                                                                               instructions
 
-  TD-005         Tailwind build    Developer setup ambiguity   Medium         Document CLI
-                 workflow not                                                 version and build
-                 selected                                                     commands
+  TD-005         Tailwind CLI      CDN styling is not          Low for MVP;   Adopt the Tailwind CLI
+                 build deferred    production-ready            Medium before  build and document
+                 (CDN used for                                 deployment     commands before
+                 MVP)                                                         production
 
   TD-006         Public endpoint   Availability risk when      High before    Add rate limits,
                  abuse controls    deployed publicly           public         timeouts,

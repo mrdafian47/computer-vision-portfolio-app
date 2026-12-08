@@ -58,7 +58,7 @@ run notes.
 
 -   All critical tests pass.
 -   No known critical upload-validation or cleanup defect remains.
--   All eight MVP algorithms have unit/integration coverage.
+-   All ten MVP algorithms have unit/integration coverage.
 -   Download and result display work.
 -   Documentation and traceability matrix reflect implementation.
 -   Known limitations are recorded.
@@ -90,4 +90,4 @@ python manage.py test
 
 Record test date, commit/version, environment, passed/failed cases,
 defects, and retest outcome. Use `TEST-CASE.md` and
-`REQUIREMENT_TRACEABILITY.md` as the execution checklist.
+`REQUIREMENT-TRACEABILITY.md` as the execution checklist.

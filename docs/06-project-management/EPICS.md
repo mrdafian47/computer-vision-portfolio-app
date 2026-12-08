@@ -6,15 +6,15 @@
 
 Stories: - Create and document virtual environment setup. - Initialize
 Django project and `web` app. - Create independent `opencv` package. -
-Configure static assets and Tailwind build. - Establish dependency
-management and `.gitignore`.
+Configure static assets and Tailwind styling (CDN for the MVP). -
+Establish dependency management and `.gitignore`.
 
 Acceptance: A clean environment can install dependencies, run Django
 checks/migrations, and start the site.
 
 ## EPIC-02: Portfolio navigation and UI
 
-**Goal:** Let visitors discover the eight CV categories.
+**Goal:** Let visitors discover the ten CV categories.
 
 Stories: - Build shared base template. - Build homepage category
 cards. - Build category/algorithm page. - Add responsive layout and
@@ -36,10 +36,11 @@ Acceptance: Invalid input is rejected server-side without processing.
 
 **Goal:** Implement one algorithm in each category.
 
-Stories: - Implement resize. - Implement grayscale histogram. -
-Implement Gaussian noise. - Implement Gaussian blur. - Implement
-CLAHE. - Implement Haar Cascade detection. - Implement ORB matching
-after workflow confirmation. - Implement morphology.
+Stories: - Implement resize. - Implement contour detection. - Implement
+grayscale histogram. - Implement Gaussian noise. - Implement Gaussian
+blur. - Implement CLAHE. - Implement Haar Cascade detection. - Implement
+ORB matching after workflow confirmation. - Implement morphology. -
+Implement image scaling.
 
 Acceptance: Each algorithm has documented inputs, validated parameters,
 output behavior, and tests.

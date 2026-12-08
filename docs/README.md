@@ -32,7 +32,7 @@ Computer Vision Portfolio App.
 2.  `01-product/PRODUCT-SCOPE.md` and `BUSINESS-RULES.md`
 3.  `02-requirements/SRS.md`
 4.  `03-architecture/SYSTEM-CONTEXT.md` and `SYSTEM-ARCHITECTURE.md`
-5.  `04-api/API_CONTRACT.md`
+5.  `04-api/API-CONTRACT.md`
 6.  `05-testing/TEST-STRATEGY.md` and `TEST-PLAN.md`
 7.  `06-project-management/EPICS.md` and `USER-STORIES.md`
 

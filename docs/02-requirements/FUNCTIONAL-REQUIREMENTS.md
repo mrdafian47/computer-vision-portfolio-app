@@ -117,6 +117,8 @@ Each requirement has a stable ID for traceability.
 ## Algorithm-specific behavior
 
 -   Resize: produce an image at a validated scale or target dimensions.
+-   Contour detection: detect contours with validated retrieval and
+    approximation settings, and render them on the image.
 -   Grayscale histogram: calculate one-channel intensity distribution
     and render a histogram.
 -   Gaussian noise: add configurable Gaussian noise with bounded
@@ -130,6 +132,8 @@ Each requirement has a stable ID for traceability.
     absent descriptors.
 -   Morphology: apply a selected supported morphological operation with
     validated kernel/iteration settings.
+-   Scaling: resize an image by validated horizontal and vertical scale
+    factors.
 
 ## Acceptance
 

@@ -54,13 +54,15 @@ dependency footprint over premature infrastructure.
 The application has these categories:
 
 1.  Basic
-2.  Histogram
-3.  Noise
-4.  Filter
-5.  Enhancement
-6.  Detection
-7.  Feature Matching
+2.  Contour
+3.  Detection
+4.  Enhancement
+5.  Feature Matching
+6.  Filter
+7.  Histogram
 8.  Morphology
+9.  Noise
+10. Transformation
 
 Implement one representative algorithm per category first. The initial
 proposed selection is:
@@ -68,13 +70,15 @@ proposed selection is:
   Category           Initial algorithm
   ------------------ -----------------------------
   Basic              Image resize
-  Histogram          Grayscale histogram
-  Noise              Gaussian noise
-  Filter             Gaussian blur
-  Enhancement        CLAHE
+  Contour            Contour detection
   Detection          Haar Cascade face detection
+  Enhancement        CLAHE
   Feature Matching   ORB feature matching
+  Filter             Gaussian blur
+  Histogram          Grayscale histogram
   Morphology         Morphological operations
+  Noise              Gaussian noise
+  Transformation     Image scaling
 
 Treat this list as the MVP starting scope. Do not add every originally
 brainstormed algorithm unless requested.

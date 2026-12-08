@@ -16,7 +16,7 @@ of practical techniques.
 
 ## 3. Goals
 
--   Demonstrate one practical OpenCV technique in each of eight
+-   Demonstrate one practical OpenCV technique in each of ten
     categories.
 -   Provide a simple and consistent upload/process/compare/download
     workflow.
@@ -61,6 +61,9 @@ of practical techniques.
   Basic                   Image Resize            One image and resize
                                                   setting
 
+  Contour                 Contour Detection       One image and contour
+                                                  settings
+
   Histogram               Grayscale Histogram     One image
 
   Noise                   Gaussian Noise          One image and noise
@@ -79,6 +82,9 @@ of practical techniques.
 
   Morphology              Morphological           One image and
                           Operations              operation/settings
+
+  Transformation          Image Scaling           One image and scale
+                                                  settings
   -----------------------------------------------------------------------
 
 ## 8. Product requirements
@@ -97,7 +103,7 @@ of practical techniques.
 
 ## 9. Success criteria
 
-The MVP is acceptable when: - All eight category pages can be reached
+The MVP is acceptable when: - All ten category pages can be reached
 from the homepage. - Each selected algorithm processes valid input and
 returns an appropriate output. - Invalid and oversized uploads are
 rejected safely. - Parameters are validated on the server. - Results can
@@ -115,7 +121,8 @@ instructions work in a clean Python virtual environment.
 -   Public unauthenticated endpoints can be abused; rate limiting and
     deployment protections may be needed before public production
     exposure.
--   Tailwind requires a documented CSS build workflow.
+-   Tailwind is loaded from the Play CDN for the MVP; a compiled CSS
+    build is required before production deployment.
 
 ## 11. Open decisions
 
@@ -131,7 +138,8 @@ instructions work in a clean Python virtual environment.
   Exact algorithm parameter defaults  TBD per algorithm
   and ranges                          
 
-  Tailwind CLI version/build command  TBD during setup
+  Tailwind CLI build (CDN used        Deferred until after MVP
+  for MVP)
 
   Production hosting and rate         Deferred
   limiting                            

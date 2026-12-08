@@ -77,7 +77,7 @@
   NFR-015                 Compatibility           Use supported browser
                                                   features and a
                                                   documented Tailwind
-                                                  build process.
+                                                  styling approach.
 
   NFR-016                 Observability           Log concise server-side
                                                   failures without image

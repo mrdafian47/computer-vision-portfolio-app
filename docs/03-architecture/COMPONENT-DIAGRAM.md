@@ -12,6 +12,7 @@ flowchart TB
     Validation[Upload and Parameter Validation]
     Algorithms[OpenCV Algorithm Package]
     Basic[Basic]
+    Contour[Contour]
     Histogram[Histogram]
     Noise[Noise]
     Filter[Filter]
@@ -19,6 +20,7 @@ flowchart TB
     Detection[Detection]
     Matching[Feature Matching]
     Morphology[Morphology]
+    Transformation[Transformation]
     Encoder[Image Encoding / HTTP Response]
     Temp[Temporary Memory or Secure Temp Files]
 
@@ -29,6 +31,7 @@ flowchart TB
     Validation --> Views
     Views --> Algorithms
     Algorithms --> Basic
+    Algorithms --> Contour
     Algorithms --> Histogram
     Algorithms --> Noise
     Algorithms --> Filter
@@ -36,6 +39,7 @@ flowchart TB
     Algorithms --> Detection
     Algorithms --> Matching
     Algorithms --> Morphology
+    Algorithms --> Transformation
     Algorithms --> Encoder
     Encoder --> Browser
     Views -. optional temporary use .-> Temp

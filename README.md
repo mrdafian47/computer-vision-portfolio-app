@@ -59,13 +59,15 @@ computer-vision-portfolio-app/
 ├── docs/                       # Local documentation using MKDocs
 ├── opencv/                     # Reusable OpenCV algorithm modules
 │   ├── basic/
-│   ├── histogram/
-│   ├── noise/
-│   ├── filter/
-│   ├── enhancement/
+│   ├── contour/
 │   ├── detection/
+│   ├── enhancement/
 │   ├── feature_matching/
-│   └── morphology/
+│   ├── filter/
+│   ├── histogram/
+│   ├── morphology/
+│   ├── noise/
+│   └── transformation/
 ├── media/                      # Temporary runtime files only, if needed
 ├── .gitignore
 ├── db.sqlite3                  # Local development database (not committed)
@@ -198,13 +200,13 @@ This generates the static site in `site/`. Add `site/` to `.gitignore` if you do
 ## Tailwind CSS
 
 The frontend uses Tailwind CSS with Django Templates and vanilla
-JavaScript. Choose and document a Tailwind CLI build workflow during
-implementation.
+JavaScript. For the MVP, Tailwind is loaded through the Play CDN script
+in the base template.
 
-The generated CSS should be placed in the app's static assets and
-included through Django's static-file template support. Do not commit
-`node_modules/`. If a Node-based build is used, document the required
-Node.js version and build commands.
+A compiled Tailwind CLI build is deferred until after the MVP. When it is
+adopted, place the generated CSS in the app's static assets, include it
+through Django's static-file template support, and document the required
+Node.js version and build commands. Do not commit `node_modules/`.
 
 ## Image upload and privacy
 
@@ -275,7 +277,7 @@ python -m pip freeze > requirements.txt
 ## Roadmap
 
 1.  Set up the Python environment, Django, dependencies, and Tailwind
-    build.
+    styling (CDN for the MVP).
 2.  Build the homepage, category navigation, and processing page.
 3.  Implement one algorithm per category.
 4.  Add secure upload validation, temporary processing, preview, and

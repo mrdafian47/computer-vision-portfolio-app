@@ -69,6 +69,10 @@ The following is the proposed first implementation set:
                                                   validated scale or
                                                   target dimensions
 
+  Contour                 Contour Detection       Detect and draw object
+                                                  contours with validated
+                                                  parameters
+
   Histogram               Grayscale Histogram     Calculate and render a
                                                   one-channel grayscale
                                                   histogram
@@ -98,6 +102,10 @@ The following is the proposed first implementation set:
                           Operations              operation such as
                                                   erosion, dilation,
                                                   opening, or closing
+
+  Transformation          Image Scaling           Resize an image by
+                                                  validated horizontal and
+                                                  vertical scale factors
   -----------------------------------------------------------------------
 
 This is one representative algorithm per category, not the complete
@@ -124,7 +132,7 @@ feature-matching form and endpoint contract.
 ### Main flow
 
 1.  Visitor opens the homepage.
-2.  Homepage displays the eight category cards.
+2.  Homepage displays the ten category cards.
 3.  Visitor selects a category.
 4.  The category page presents the MVP algorithm and a short
     explanation.
@@ -168,13 +176,15 @@ computer-vision-portfolio-app/
 ├── opencv/                       # Reusable computer-vision package
 │   ├── __init__.py
 │   ├── basic/
-│   ├── histogram/
-│   ├── noise/
-│   ├── filter/
-│   ├── enhancement/
+│   ├── contour/
 │   ├── detection/
+│   ├── enhancement/
 │   ├── feature_matching/
-│   └── morphology/
+│   ├── filter/
+│   ├── histogram/
+│   ├── morphology/
+│   ├── noise/
+│   └── transformation/
 ├── media/                        # Empty runtime/temp area only if needed
 ├── .gitignore
 ├── db.sqlite3                    # Local development database; not committed
@@ -308,9 +318,11 @@ versions in the development environment and record tested versions in
 Use `opencv-python-headless` because the application does not need
 OpenCV desktop GUI functionality.
 
-Tailwind CSS build tooling may require Node.js/npm as a development
-tool. Document the chosen build method and generated CSS workflow. Do
-not introduce a JavaScript framework for the MVP.
+For the MVP, Tailwind CSS is loaded through the Play CDN script in the
+base template. A compiled Tailwind CLI build (which may require
+Node.js/npm as a development tool) is deferred until after the MVP and
+must be documented before production deployment. Do not introduce a
+JavaScript framework for the MVP.
 
 ## 10. Error handling
 

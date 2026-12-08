@@ -45,7 +45,7 @@ required.
 -   OpenCV headless, NumPy, Pillow.
 -   SQLite for local development.
 -   Browser with HTML, CSS, and JavaScript support.
--   Tailwind CSS compiled into static assets.
+-   Tailwind CSS (Play CDN for the MVP; compiled assets later).
 
 ### 2.4 Constraints
 
@@ -110,7 +110,7 @@ processing errors.
 
 ## 9. Acceptance criteria
 
-The MVP is accepted when: 1. Visitors can navigate to all eight
+The MVP is accepted when: 1. Visitors can navigate to all ten
 categories. 2. The selected algorithm runs for valid input. 3. Invalid
 input is rejected safely. 4. The original and processed results are
 presented. 5. Processed output can be downloaded. 6. Image data is not

@@ -5,7 +5,7 @@
 ### Included
 
 -   Django application with a public homepage.
--   Eight clickable computer-vision categories.
+-   Ten clickable computer-vision categories.
 -   A processing page for each MVP algorithm.
 -   Django Templates, Tailwind CSS, and vanilla JavaScript.
 -   Server-side image decoding and OpenCV processing.
@@ -28,6 +28,8 @@
 6.  Detection: Haar Cascade Face Detection.
 7.  Feature Matching: ORB Feature Matching.
 8.  Morphology: Morphological Operations.
+9.  Contour: Contour Detection.
+10. Transformation: Image Scaling.
 
 ## Explicitly excluded
 

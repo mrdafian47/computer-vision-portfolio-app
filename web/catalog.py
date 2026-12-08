@@ -40,7 +40,15 @@ def _haar_params():
     ]
 
 
-def _feature(name, slug, icon, description, params=None, inputs=None):
+def _feature(
+    name,
+    slug,
+    icon,
+    description,
+    params=None,
+    inputs=None,
+    implemented=False,
+):
     return {
         "name": name,
         "slug": slug,
@@ -48,6 +56,7 @@ def _feature(name, slug, icon, description, params=None, inputs=None):
         "description": description,
         "params": params or [],
         "inputs": inputs or ["Image"],
+        "implemented": implemented,
     }
 
 
@@ -88,6 +97,7 @@ CATEGORIES = [
                         "options": ["Nearest", "Linear", "Area", "Cubic"],
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Color Space Conversion",
@@ -102,6 +112,7 @@ CATEGORIES = [
                         "options": ["Grayscale", "RGB", "HSV", "LAB"],
                     },
                 ],
+                implemented=True,
             ),
         ],
     },

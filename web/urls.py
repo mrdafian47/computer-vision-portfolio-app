@@ -16,4 +16,9 @@ urlpatterns = [
         views.feature_detail,
         name="feature",
     ),
+    path(
+        "category/<slug:category_slug>/<slug:feature_slug>/process/",
+        views.process_feature,
+        name="process",
+    ),
 ]

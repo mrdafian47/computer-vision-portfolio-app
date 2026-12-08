@@ -28,10 +28,15 @@ views and forms; Django REST Framework is not required.
   GET                     `/`                     Homepage with category
                                                   cards
 
-  GET                     `/category/<slug>/`     Algorithm/category
-                                                  information and form
+  GET                     `/category/<slug>/`     Category information
+                                                  and feature list
 
-  POST                    `/process/<slug>/`      Validate and process
+  GET                     `/category/<slug>/<feature-slug>/`
+                                                  Feature form, parameters,
+                                                  and preview
+
+  POST                    `/category/<slug>/<feature-slug>/process/`
+                                                  Validate and process
                                                   image input
 
   GET                     `/health/`              Optional lightweight
@@ -43,7 +48,7 @@ views and forms; Django REST Framework is not required.
 
 ### Single-image algorithms
 
-`POST /process/<slug>/`
+`POST /category/<category-slug>/<feature-slug>/process/`
 
 Multipart fields:
 

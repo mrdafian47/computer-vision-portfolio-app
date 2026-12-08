@@ -34,7 +34,7 @@ class DecodedImage:
     height: int
 
 
-def _validate_dimensions(width: int, height: int) -> None:
+def validate_dimensions(width: int, height: int) -> None:
     if width <= 0 or height <= 0:
         raise ImageValidationError("The image has invalid dimensions.")
 
@@ -95,7 +95,7 @@ def decode_image_upload(upload) -> DecodedImage:
             f"Unsupported image format. Allowed formats are {allowed}."
         )
 
-    _validate_dimensions(width, height)
+    validate_dimensions(width, height)
 
     buffer = np.frombuffer(data, dtype=np.uint8)
     array = cv2.imdecode(buffer, cv2.IMREAD_COLOR)
@@ -112,7 +112,7 @@ def decode_image_upload(upload) -> DecodedImage:
         array = cv2.cvtColor(array, cv2.COLOR_GRAY2BGR)
 
     height, width = array.shape[:2]
-    _validate_dimensions(width, height)
+    validate_dimensions(width, height)
 
     return DecodedImage(
         array=array,

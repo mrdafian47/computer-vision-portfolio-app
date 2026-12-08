@@ -1,0 +1,147 @@
+from django.test import TestCase
+from django.urls import reverse
+
+from ..catalog import CATEGORIES
+from .fixtures import uploaded_bytes, uploaded_image
+
+
+def process_url(category_slug, feature_slug):
+    return reverse("web:process", args=[category_slug, feature_slug])
+
+
+def feature_url(category_slug, feature_slug):
+    return reverse("web:feature", args=[category_slug, feature_slug])
+
+
+class ProcessFeatureTests(TestCase):
+    def test_resize_with_explicit_dimensions(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {
+                "image": uploaded_image(),
+                "width": "32",
+                "height": "24",
+                "interpolation": "Linear",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        result = response.context["result"]
+        self.assertIsNotNone(result)
+        self.assertIn("32x24", result["caption"])
+        self.assertTrue(result["processed_uri"].startswith("data:image/png;base64,"))
+        self.assertContains(response, "data-auto-open")
+
+    def test_resize_with_width_only_preserves_aspect_ratio(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {"image": uploaded_image(), "width": "32", "interpolation": "Linear"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("32x24", response.context["result"]["caption"])
+
+    def test_resize_with_height_only_preserves_aspect_ratio(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {"image": uploaded_image(), "height": "24", "interpolation": "Linear"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("32x24", response.context["result"]["caption"])
+
+    def test_resize_requires_a_dimension(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {"image": uploaded_image(), "interpolation": "Linear"},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("params", response.context["errors"])
+
+    def test_resize_rejects_unknown_interpolation(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {
+                "image": uploaded_image(),
+                "width": "32",
+                "height": "24",
+                "interpolation": "bogus",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_resize_rejects_output_beyond_pixel_limit(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {
+                "image": uploaded_image(),
+                "width": "4096",
+                "height": "4096",
+                "interpolation": "Linear",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_resize_preserves_submitted_values_on_error(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {"image": uploaded_image(), "width": "abc", "height": "24"},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.context["values"]["width"], "abc")
+        self.assertContains(response, 'value="abc"', status_code=400)
+
+    def test_color_space_conversion(self):
+        response = self.client.post(
+            process_url("basic", "color-space-conversion"),
+            {"image": uploaded_image(), "target": "Grayscale"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("grayscale", response.context["result"]["caption"].lower())
+
+    def test_color_space_rejects_unknown_target(self):
+        response = self.client.post(
+            process_url("basic", "color-space-conversion"),
+            {"image": uploaded_image(), "target": "CMYK"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_invalid_image_is_rejected(self):
+        response = self.client.post(
+            process_url("basic", "resize"),
+            {
+                "image": uploaded_bytes("fake.png", b"not an image"),
+                "width": "32",
+                "height": "24",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("image", response.context["errors"])
+
+    def test_oversized_image_is_rejected(self):
+        with self.settings(MAX_UPLOAD_BYTES=10):
+            response = self.client.post(
+                process_url("basic", "resize"),
+                {"image": uploaded_image(), "width": "32", "height": "24"},
+            )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("image", response.context["errors"])
+
+    def test_unimplemented_feature_returns_404(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 404)
+
+    def test_get_is_not_allowed(self):
+        response = self.client.get(process_url("basic", "resize"))
+        self.assertEqual(response.status_code, 405)
+
+    def test_every_catalog_feature_has_a_reachable_page(self):
+        for category in CATEGORIES:
+            for feature in category["features"]:
+                with self.subTest(
+                    category=category["slug"], feature=feature["slug"]
+                ):
+                    response = self.client.get(
+                        feature_url(category["slug"], feature["slug"])
+                    )
+                    self.assertEqual(response.status_code, 200)

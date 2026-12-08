@@ -12,6 +12,7 @@
     const closeButtons = resultDialog.querySelectorAll("[data-result-close]");
     const previewImages = resultDialog.querySelectorAll("[data-preview-image]");
     const previewPlaceholders = resultDialog.querySelectorAll("[data-preview-placeholder]");
+    const mode = form.dataset.processingMode || "preview";
 
     const PROCESSING_DELAY_MS = 800;
 
@@ -70,20 +71,39 @@
         });
     }
 
+    // A server-rendered result is marked with ``open`` so it also works
+    // without JavaScript. Upgrade it to a modal dialog when JS is available.
+    if (resultDialog.hasAttribute("data-auto-open")) {
+        resultDialog.removeAttribute("open");
+        resultDialog.showModal();
+    }
+
     form.addEventListener("submit", function (event) {
+        if (mode === "live") {
+            if (!progressDialog.open) {
+                progressDialog.showModal();
+            }
+            // Do not preventDefault: let the browser submit the form.
+            return;
+        }
+
         event.preventDefault();
 
         if (typeof form.reportValidity === "function" && !form.reportValidity()) {
             return;
         }
 
-        progressDialog.showModal();
+        if (!progressDialog.open) {
+            progressDialog.showModal();
+        }
 
         processingTimer = window.setTimeout(function () {
             processingTimer = null;
             progressDialog.close();
             populatePreview();
-            resultDialog.showModal();
+            if (!resultDialog.open) {
+                resultDialog.showModal();
+            }
         }, PROCESSING_DELAY_MS);
     });
 
@@ -104,6 +124,22 @@
         }
     });
 
-    // Closing the result restores the page to its first-time state.
-    resultDialog.addEventListener("close", resetForm);
+    // Closing a real result returns to a clean feature page; closing the
+    // preview dialog just resets the form in place.
+    resultDialog.addEventListener("close", function () {
+        const resetUrl = resultDialog.dataset.resetUrl;
+        if (resetUrl) {
+            window.location.assign(resetUrl);
+            return;
+        }
+        resetForm();
+    });
+
+    // If the browser restores this page from bfcache, drop any stale
+    // processing dialog.
+    window.addEventListener("pageshow", function () {
+        if (progressDialog.open) {
+            progressDialog.close();
+        }
+    });
 })();

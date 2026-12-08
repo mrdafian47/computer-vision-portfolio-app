@@ -1,0 +1,129 @@
+"""Processing orchestration for the web layer.
+
+Each processor validates browser-submitted parameters, calls the matching
+function in the root-level ``opencv`` package, and returns a displayable
+result. Algorithm code stays out of this module.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import cv2
+import numpy as np
+from django.conf import settings
+
+from opencv.basic.color_space import convert_color_space
+from opencv.basic.resize import resize_image
+
+from .imaging import ImageValidationError, validate_dimensions
+from .validation import (
+    ParameterValidationError,
+    validate_choice,
+    validate_int,
+)
+
+RESIZE_INTERPOLATIONS = ("nearest", "linear", "area", "cubic")
+COLOR_SPACE_TARGETS = ("grayscale", "rgb", "hsv", "lab")
+
+
+@dataclass(frozen=True)
+class ProcessingOutcome:
+    """A processed image plus optional explanatory text."""
+
+    image: np.ndarray
+    caption: str = ""
+
+
+def process_resize(image: np.ndarray, data) -> ProcessingOutcome:
+    """Resize an image to explicit or aspect-preserving dimensions."""
+    width_raw = (data.get("width") or "").strip()
+    height_raw = (data.get("height") or "").strip()
+
+    if not width_raw and not height_raw:
+        raise ParameterValidationError(
+            "Provide a target width, a target height, or both."
+        )
+
+    width = (
+        validate_int(
+            width_raw,
+            name="Width",
+            minimum=1,
+            maximum=settings.MAX_IMAGE_WIDTH,
+        )
+        if width_raw
+        else None
+    )
+    height = (
+        validate_int(
+            height_raw,
+            name="Height",
+            minimum=1,
+            maximum=settings.MAX_IMAGE_HEIGHT,
+        )
+        if height_raw
+        else None
+    )
+    interpolation = validate_choice(
+        (data.get("interpolation") or "linear").lower(),
+        name="Interpolation",
+        allowed=RESIZE_INTERPOLATIONS,
+    )
+
+    source_height, source_width = image.shape[:2]
+    if width is None:
+        width = max(1, round(source_width * height / source_height))
+    elif height is None:
+        height = max(1, round(source_height * width / source_width))
+
+    try:
+        validate_dimensions(width, height)
+    except ImageValidationError as exc:
+        raise ParameterValidationError(str(exc)) from exc
+
+    resized = resize_image(
+        image,
+        width=width,
+        height=height,
+        interpolation=interpolation,
+    )
+    return ProcessingOutcome(
+        image=resized,
+        caption=f"Resized from {source_width}x{source_height} to {width}x{height} px.",
+    )
+
+
+def process_color_space(image: np.ndarray, data) -> ProcessingOutcome:
+    """Convert an image to the selected color space for inspection."""
+    target = validate_choice(
+        (data.get("target") or "grayscale").lower(),
+        name="Target color space",
+        allowed=COLOR_SPACE_TARGETS,
+    )
+    converted = convert_color_space(image, target)
+
+    if target == "grayscale":
+        display = converted
+        caption = "Converted to grayscale (single channel)."
+    elif target == "rgb":
+        display = cv2.cvtColor(converted, cv2.COLOR_RGB2BGR)
+        caption = "Converted to RGB channel order (displayed correctly)."
+    elif target == "hsv":
+        display = converted
+        caption = (
+            "HSV data shown as false color: H is blue, S is green, V is red."
+        )
+    else:
+        display = converted
+        caption = (
+            "LAB data shown as false color: L is blue, a is green, b is red."
+        )
+
+    return ProcessingOutcome(image=display, caption=caption)
+
+
+PROCESSORS = {
+    ("basic", "resize"): process_resize,
+    ("basic", "color-space-conversion"): process_color_space,
+}

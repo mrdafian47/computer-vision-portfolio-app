@@ -108,8 +108,9 @@ The following is the proposed first implementation set:
                                                   vertical scale factors
   -----------------------------------------------------------------------
 
-This is one representative algorithm per category, not the complete
-original feature wishlist.
+Basic implements both of its listed features (Resize and Color Space
+Conversion). Every other category starts with one representative
+algorithm; this is not the complete original feature wishlist.
 
 ### Feature-matching decision still to confirm
 

@@ -84,3 +84,18 @@ class FeaturePageTests(TestCase):
         self.assertContains(response, 'id="result-dialog"')
         self.assertContains(response, "feature-preview.js")
         self.assertNotContains(response, "<aside")
+
+    def test_implemented_feature_shows_available_badge_and_process_action(self):
+        response = self.client.get(
+            reverse("web:feature", args=["basic", "resize"])
+        )
+        self.assertContains(response, "Available")
+        self.assertContains(
+            response, reverse("web:process", args=["basic", "resize"])
+        )
+
+    def test_planned_feature_shows_planned_badge(self):
+        response = self.client.get(
+            reverse("web:feature", args=["contour", "contour-detection"])
+        )
+        self.assertContains(response, "Planned")

@@ -1,8 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .catalog import CATEGORIES
-from .views import LANDING_CATEGORIES
+from ..catalog import CATEGORIES
+from ..views import LANDING_CATEGORIES
 
 
 class LandingPageTests(TestCase):

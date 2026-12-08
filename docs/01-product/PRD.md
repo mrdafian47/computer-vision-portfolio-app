@@ -132,8 +132,8 @@ instructions work in a clean Python virtual environment.
   ORB: two uploaded images or one     Owner confirmation required; two
   image plus bundled sample           uploads recommended
 
-  Maximum image dimensions / pixel    TBD; choose and document before
-  count                               release
+  Maximum image dimensions / pixel    Resolved: 4096x4096 px and
+  count                               8,000,000 pixels
 
   Exact algorithm parameter defaults  TBD per algorithm
   and ranges                          

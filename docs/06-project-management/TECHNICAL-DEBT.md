@@ -7,12 +7,9 @@ defects; they are decisions or risks to resolve during implementation.
   ID             Item              Impact                      Priority       Resolution / exit
                                                                               condition
   -------------- ----------------- --------------------------- -------------- -----------------
-  TD-001         Exact image       Memory/resource exhaustion  High           Choose
-                 dimension/pixel                                              conservative
-                 limits not set                                               limits,
-                                                                              configure,
-                                                                              document, and
-                                                                              test
+  TD-001         Image limits      Memory/resource exhaustion  Resolved       Limits configured in
+                 configured                                                   core/settings.py
+                                                                              and covered by tests
 
   TD-002         ORB input         UI/API rework risk          Medium         Confirm two
                  workflow                                                     uploads vs

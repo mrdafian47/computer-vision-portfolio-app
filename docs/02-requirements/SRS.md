@@ -121,7 +121,6 @@ non-functional requirements.
 ## 10. Open issues
 
 -   Confirm the ORB two-upload workflow.
--   Set maximum width, height, and pixel count.
 -   Define parameter defaults and bounds for each algorithm.
 -   Select and document the Haar cascade model source and license.
 -   Define deployment-specific rate limits and processing timeouts.

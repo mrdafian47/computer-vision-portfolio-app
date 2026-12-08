@@ -239,12 +239,12 @@ longer needed.
 -   Enforce the limit before fully decoding the image where practical.
 -   Validate the actual decoded content. Do not rely only on file
     extension or browser MIME type.
--   Accept JPEG, PNG, and WebP only when supported by the configured
-    decoder and output pipeline.
+-   Accept JPEG and PNG only.
 -   Reject empty, corrupt, unsupported, or malformed files.
 -   Set configurable maximum width, height, and total pixel count to
-    reduce memory-exhaustion risk. The exact values should be selected
-    and documented during implementation.
+    reduce memory-exhaustion risk. Configured limits: 4096 px maximum
+    width, 4096 px maximum height, and 8,000,000 total pixels in
+    `core/settings.py`.
 
 ### Algorithm parameter validation
 

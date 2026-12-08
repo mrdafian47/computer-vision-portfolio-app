@@ -92,15 +92,15 @@ contract.
 
 -   Maximum upload size: 2 MiB (2,097,152 bytes). Enforce this on the
     server; frontend checks are only a convenience.
--   Accept JPEG, PNG, and WebP only if the decoder and output path
-    support them.
+-   Accept JPEG and PNG only.
 -   Never trust the filename, extension, or browser-provided MIME type
     as proof of image content.
 -   Decode and validate image content. Reject corrupt, unsupported, or
     empty uploads with a useful error.
 -   Enforce a configurable maximum image width, height, and total pixel
-    count to reduce memory-exhaustion risk. Choose conservative values
-    and document them.
+    count to reduce memory-exhaustion risk. The MVP defaults are 4096 px
+    width, 4096 px height, and 8,000,000 pixels, configured in
+    `core/settings.py`.
 -   Validate all algorithm parameters server-side, including kernel
     sizes, thresholds, scale factors, and morphology settings.
 -   Generate server-side temporary filenames. Do not use user-supplied

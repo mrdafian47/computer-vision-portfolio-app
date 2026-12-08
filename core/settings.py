@@ -117,6 +117,13 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Image upload and processing limits (see DESIGN.md section 7)
+MAX_UPLOAD_BYTES = 2 * 1024 * 1024  # 2 MiB per image
+MAX_IMAGE_WIDTH = 4096
+MAX_IMAGE_HEIGHT = 4096
+MAX_IMAGE_PIXELS = 8_000_000
+ALLOWED_IMAGE_FORMATS = ('JPEG', 'PNG')
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

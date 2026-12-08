@@ -88,8 +88,8 @@
 ## Measurable limits
 
 -   Upload size: 2,097,152 bytes maximum per image.
--   Maximum image width, height, and total pixel count: **TBD**. These
-    must be set before release.
+-   Maximum image width and height: 4096 px each.
+-   Maximum total pixel count: 8,000,000.
 -   Processing timeout and concurrency limits: **TBD**, based on
     deployment environment.
 -   Browser support matrix: **TBD**; at minimum test current stable

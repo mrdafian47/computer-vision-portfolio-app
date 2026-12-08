@@ -24,9 +24,8 @@ Portfolio App MVP.
                                       types.
 
   BR-004                              Only supported image formats may be
-                                      processed. Initial intended formats
-                                      are JPEG, PNG, and WebP, subject to
-                                      decoder/output support.
+                                      processed. Supported formats are
+                                      JPEG and PNG.
 
   BR-005                              Empty, malformed, corrupted, or
                                       unsupported images must be rejected
@@ -34,9 +33,9 @@ Portfolio App MVP.
 
   BR-006                              Image dimensions and total pixel
                                       count must be bounded by
-                                      configurable server-side limits.
-                                      Exact limits are TBD and must be
-                                      documented before release.
+                                      configurable server-side limits:
+                                      4096 px width, 4096 px height, and
+                                      8,000,000 total pixels.
 
   BR-007                              All algorithm parameters must be
                                       validated server-side.

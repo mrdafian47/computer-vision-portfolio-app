@@ -50,8 +50,7 @@ Multipart fields:
   -----------------------------------------------------------------------------
   Field                   Type              Required          Notes
   ----------------------- ----------------- ----------------- -----------------
-  `image`                 File              Yes               JPEG, PNG, or
-                                                              WebP if supported
+  `image`                 File              Yes               JPEG or PNG
 
   algorithm parameters    Scalar fields     Depends           Must be validated
                                                               server-side

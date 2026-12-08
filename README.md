@@ -30,18 +30,20 @@ agents and contributors.
 No authentication is required. Celery, Redis, Docker, and cloud
 deployment are deferred until after the MVP.
 
-## Planned categories and first algorithms
+## Planned categories and algorithms
 
-  Category           First algorithm
-  ------------------ -----------------------------
-  Basic              Image Resize
-  Histogram          Grayscale Histogram
-  Noise              Gaussian Noise
-  Filter             Gaussian Blur
-  Enhancement        CLAHE
-  Detection          Haar Cascade Face Detection
-  Feature Matching   ORB Feature Matching
-  Morphology         Morphological Operations
+  Category           Algorithms
+  ------------------ ------------------------------------------------------------
+  Basic              Resize, Color Space Conversion
+  Contour            Contour Detection, Contour Drawing
+  Detection          Face, Eye, Smile, Eyeglasses, Full Body
+  Enhancement        CLAHE, Equalization, Sharpening
+  Feature Matching   ORB, SIFT
+  Filter             Mean Filter, Gaussian Filter, Median Filter, Bilateral Filter
+  Histogram          Grayscale Histogram, Color Histogram
+  Morphology         Morphology Operations
+  Noise              Gaussian Noise, Salt & Pepper Noise, Poisson Noise
+  Transformation     Scaling, Rotation, Translation
 
 ORB matching requires two images. The proposed workflow is a reference
 image and a query image, but the exact upload interaction remains to be

@@ -190,6 +190,51 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_gaussian_filter_with_kernel_and_sigma(self):
+        response = self.client.post(
+            process_url("filter", "gaussian-filter"),
+            {
+                "image": uploaded_image(),
+                "kernel_size": "5",
+                "sigma": "1.5",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("5x5", caption)
+        self.assertIn("1.5", caption)
+
+    def test_gaussian_filter_defaults(self):
+        response = self.client.post(
+            process_url("filter", "gaussian-filter"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("5x5", caption)
+        self.assertIn("auto", caption)
+
+    def test_gaussian_filter_rejects_even_kernel(self):
+        response = self.client.post(
+            process_url("filter", "gaussian-filter"),
+            {"image": uploaded_image(), "kernel_size": "4"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_gaussian_filter_rejects_out_of_range_kernel(self):
+        response = self.client.post(
+            process_url("filter", "gaussian-filter"),
+            {"image": uploaded_image(), "kernel_size": "33"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_gaussian_filter_rejects_negative_sigma(self):
+        response = self.client.post(
+            process_url("filter", "gaussian-filter"),
+            {"image": uploaded_image(), "kernel_size": "5", "sigma": "-1"},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

@@ -15,6 +15,7 @@ from django.conf import settings
 
 from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
+from opencv.filter.gaussian import gaussian_blur
 from opencv.transformation.scaling import scale_image
 
 from .imaging import ImageValidationError, validate_dimensions
@@ -23,6 +24,7 @@ from .validation import (
     validate_choice,
     validate_float,
     validate_int,
+    validate_odd_int,
 )
 
 RESIZE_INTERPOLATIONS = ("nearest", "linear", "area", "cubic")
@@ -170,8 +172,35 @@ def process_scaling(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_gaussian_filter(image: np.ndarray, data) -> ProcessingOutcome:
+    """Apply Gaussian smoothing with a validated kernel and sigma."""
+    kernel_size = validate_odd_int(
+        data.get("kernel_size") or "5",
+        name="Kernel size",
+        minimum=1,
+        maximum=31,
+    )
+    sigma = validate_float(
+        data.get("sigma") or "0",
+        name="Sigma",
+        minimum=0,
+        maximum=10,
+    )
+
+    blurred = gaussian_blur(image, kernel_size=kernel_size, sigma=sigma)
+    sigma_label = f"{sigma:g}" if sigma else "auto"
+    return ProcessingOutcome(
+        image=blurred,
+        caption=(
+            f"Gaussian blur with a {kernel_size}x{kernel_size} kernel "
+            f"and sigma {sigma_label}."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
     ("transformation", "scaling"): process_scaling,
+    ("filter", "gaussian-filter"): process_gaussian_filter,
 }

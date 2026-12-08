@@ -390,6 +390,7 @@ CATEGORIES = [
                         "step": 0.1,
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Median Filter",

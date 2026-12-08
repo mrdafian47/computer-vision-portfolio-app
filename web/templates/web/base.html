@@ -7,24 +7,45 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white">
+        Skip to content
+    </a>
+
     <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-            <a href="{% url 'web:index' %}" class="text-lg font-semibold tracking-tight text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 rounded">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+            <a href="{% url 'web:index' %}" class="rounded text-lg font-semibold tracking-tight text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                 CV Portfolio
             </a>
-            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                MVP Mockup
-            </span>
+            <div class="flex items-center gap-4">
+                <nav aria-label="Main navigation">
+                    <ul class="flex items-center gap-1 text-sm font-medium">
+                        <li>
+                            <a href="{% url 'web:index' %}" class="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'web:index' %}#categories" class="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                                Categories
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 sm:inline">
+                    UI Preview
+                </span>
+            </div>
         </div>
     </header>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <main id="main-content" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="mt-12 border-t border-slate-200 bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-500 sm:px-6 lg:px-8">
-            Built with Django, OpenCV, and NumPy.
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-slate-500 sm:px-6 lg:px-8">
+            <p>Built with Django, OpenCV, and NumPy.</p>
+            <p>Static interface preview &mdash; processing coming soon.</p>
         </div>
     </footer>
 </body>

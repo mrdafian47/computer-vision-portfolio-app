@@ -9,9 +9,9 @@ output.
 
 ## Project status
 
-**Stage:** MVP in progress. The Basic category (Resize and Color
-Space Conversion) is implemented; the remaining categories are
-planned.
+**Stage:** MVP in progress. Basic (Resize and Color Space Conversion)
+and Transformation (Scaling) are implemented; the remaining features
+are planned.
 
 The MVP starts with one representative algorithm per category. See
 [`DESIGN.md`](DESIGN.md) for the product and architecture specification

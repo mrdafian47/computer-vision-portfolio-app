@@ -135,6 +135,61 @@ class ProcessFeatureTests(TestCase):
         response = self.client.get(process_url("basic", "resize"))
         self.assertEqual(response.status_code, 405)
 
+    def test_scaling_with_factors(self):
+        response = self.client.post(
+            process_url("transformation", "scaling"),
+            {
+                "image": uploaded_image(),
+                "fx": "2",
+                "fy": "0.5",
+                "interpolation": "Linear",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("128x24", response.context["result"]["caption"])
+
+    def test_scaling_defaults_to_identity(self):
+        response = self.client.post(
+            process_url("transformation", "scaling"),
+            {"image": uploaded_image(), "interpolation": "Linear"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("64x48", response.context["result"]["caption"])
+
+    def test_scaling_rejects_invalid_factor(self):
+        response = self.client.post(
+            process_url("transformation", "scaling"),
+            {"image": uploaded_image(), "fx": "abc", "fy": "1"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_scaling_rejects_out_of_range_factor(self):
+        response = self.client.post(
+            process_url("transformation", "scaling"),
+            {"image": uploaded_image(), "fx": "5", "fy": "1"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_scaling_rejects_output_beyond_pixel_limit(self):
+        with self.settings(MAX_IMAGE_PIXELS=100):
+            response = self.client.post(
+                process_url("transformation", "scaling"),
+                {"image": uploaded_image(), "fx": "2", "fy": "2"},
+            )
+        self.assertEqual(response.status_code, 400)
+
+    def test_scaling_rejects_unknown_interpolation(self):
+        response = self.client.post(
+            process_url("transformation", "scaling"),
+            {
+                "image": uploaded_image(),
+                "fx": "2",
+                "fy": "2",
+                "interpolation": "bogus",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

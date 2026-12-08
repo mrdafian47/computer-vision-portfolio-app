@@ -15,15 +15,18 @@ from django.conf import settings
 
 from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
+from opencv.transformation.scaling import scale_image
 
 from .imaging import ImageValidationError, validate_dimensions
 from .validation import (
     ParameterValidationError,
     validate_choice,
+    validate_float,
     validate_int,
 )
 
 RESIZE_INTERPOLATIONS = ("nearest", "linear", "area", "cubic")
+SCALING_INTERPOLATIONS = ("nearest", "linear", "cubic")
 COLOR_SPACE_TARGETS = ("grayscale", "rgb", "hsv", "lab")
 
 
@@ -123,7 +126,52 @@ def process_color_space(image: np.ndarray, data) -> ProcessingOutcome:
     return ProcessingOutcome(image=display, caption=caption)
 
 
+def process_scaling(image: np.ndarray, data) -> ProcessingOutcome:
+    """Scale an image by validated horizontal and vertical factors."""
+    fx = validate_float(
+        data.get("fx") or "1.0",
+        name="Horizontal scale",
+        minimum=0.1,
+        maximum=4.0,
+    )
+    fy = validate_float(
+        data.get("fy") or "1.0",
+        name="Vertical scale",
+        minimum=0.1,
+        maximum=4.0,
+    )
+    interpolation = validate_choice(
+        (data.get("interpolation") or "linear").lower(),
+        name="Interpolation",
+        allowed=SCALING_INTERPOLATIONS,
+    )
+
+    source_height, source_width = image.shape[:2]
+    width = max(1, round(source_width * fx))
+    height = max(1, round(source_height * fy))
+
+    try:
+        validate_dimensions(width, height)
+    except ImageValidationError as exc:
+        raise ParameterValidationError(str(exc)) from exc
+
+    scaled = scale_image(
+        image,
+        fx=fx,
+        fy=fy,
+        interpolation=interpolation,
+    )
+    return ProcessingOutcome(
+        image=scaled,
+        caption=(
+            f"Scaled by {fx:g}x horizontally and {fy:g}x vertically "
+            f"({source_width}x{source_height} to {width}x{height} px)."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
+    ("transformation", "scaling"): process_scaling,
 }

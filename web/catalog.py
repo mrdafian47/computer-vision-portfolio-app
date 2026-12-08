@@ -649,6 +649,7 @@ CATEGORIES = [
                         "options": ["Nearest", "Linear", "Cubic"],
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Rotation",

@@ -55,6 +55,8 @@ class FeaturePageTests(TestCase):
                     self.assertEqual(response.status_code, 200)
                     self.assertContains(response, feature["name"], html=True)
                     self.assertContains(response, category["name"], html=True)
+                    self.assertContains(response, "data-preview-form")
+                    self.assertContains(response, 'id="result-dialog"')
 
     def test_unknown_feature_returns_404(self):
         response = self.client.get(
@@ -73,3 +75,12 @@ class FeaturePageTests(TestCase):
         )
         self.assertContains(response, "Reference image")
         self.assertContains(response, "Query image")
+
+    def test_feature_page_uses_single_card_with_dialogs(self):
+        response = self.client.get(
+            reverse("web:feature", args=["basic", "resize"])
+        )
+        self.assertContains(response, 'id="progress-dialog"')
+        self.assertContains(response, 'id="result-dialog"')
+        self.assertContains(response, "feature-preview.js")
+        self.assertNotContains(response, "<aside")

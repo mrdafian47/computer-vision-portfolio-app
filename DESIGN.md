@@ -141,7 +141,8 @@ feature-matching form and endpoint contract.
 7.  Visitor submits the processing form.
 8.  Django validates the request and image(s).
 9.  The relevant OpenCV module processes the decoded image data.
-10. The response displays the original and processed images.
+10. The response displays the original and processed images in a result
+    dialog.
 11. Visitor downloads the processed result.
 12. Server-side temporary data is released or deleted.
 
@@ -289,12 +290,15 @@ filename as a filesystem path.
     clickable affordance.
 -   Processing page should explain the selected algorithm and its
     parameters.
+-   Upload and parameter controls belong in a single card rather than a
+    narrow side panel.
 -   Original and processed images should be clearly labeled.
--   Side-by-side comparison on wider screens; stacked layout on smaller
-    screens.
+-   Results open in a large standalone dialog: side-by-side comparison on
+    wider screens; stacked layout on smaller screens.
+-   Show a processing dialog after submission, then the result dialog.
+-   Closing the result dialog resets the form so another run can start.
 -   Include upload size and accepted format guidance near the upload
     control.
--   Show a loading/processing state after submission.
 -   Display actionable validation and processing errors.
 -   Provide a download action only after successful processing.
 -   Use semantic HTML, form labels, keyboard-operable controls, visible

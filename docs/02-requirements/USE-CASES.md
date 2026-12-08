@@ -30,8 +30,9 @@ image.
 preview. 3. Visitor sets optional parameters. 4. Visitor submits the
 form. 5. Server checks size, content, format, dimensions, and
 parameters. 6. Server decodes the image and calls the selected OpenCV
-function. 7. Server returns the result. 8. Browser displays original and
-processed images. 9. Visitor downloads the processed image if desired.
+function. 7. Server returns the result. 8. Browser displays original and processed
+images in a result dialog. 9. Visitor downloads the processed image if
+desired.
 
 **Alternate flows:** - Missing file: show a required-upload error. -
 File exceeds 2 MiB: reject it. - Invalid/corrupt image: reject it. -

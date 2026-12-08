@@ -1,4 +1,5 @@
 {% extends "web/base.html" %}
+{% load static %}
 
 {% block title %}{{ feature.name }} &middot; {{ category.name }} &middot; Computer Vision Portfolio{% endblock %}
 
@@ -26,11 +27,12 @@
 
 <div class="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="status">
     <span class="font-semibold">Static UI preview.</span>
-    The form, parameters, and result layout below are placeholders &mdash; image processing is not wired up yet.
+    Processing is simulated for 800&nbsp;ms and the result dialog shows your selected image &mdash; the real OpenCV
+    pipeline is not wired up yet.
 </div>
 
-<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-5">
-    <form class="lg:col-span-3 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm" onsubmit="return false;">
+<div class="mt-8">
+    <form class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8" data-preview-form>
         {% csrf_token %}
 
         <fieldset>
@@ -41,7 +43,7 @@
                 {% for input_label in feature.inputs %}
                 <div>
                     <label for="upload-{{ forloop.counter }}" class="block text-xs font-medium text-slate-600">{{ input_label }}</label>
-                    <input id="upload-{{ forloop.counter }}" type="file" accept="image/png,image/jpeg"
+                    <input id="upload-{{ forloop.counter }}" type="file" accept="image/png,image/jpeg" required
                            {% if feature.inputs|length == 1 %}name="image"{% elif forloop.counter == 1 %}name="reference_image"{% else %}name="query_image"{% endif %}
                            class="mt-1 block w-full rounded-md border border-slate-300 bg-white text-sm text-slate-600 file:mr-4 file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                     <p class="mt-1 text-xs text-slate-500">PNG or JPG/JPEG, maximum 2 MiB.</p>
@@ -81,40 +83,76 @@
         {% endif %}
 
         <div class="mt-6 border-t border-slate-200 pt-6">
-            <button type="submit" disabled
-                    class="inline-flex w-full items-center justify-center rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white opacity-50 sm:w-auto">
+            <button type="submit"
+                    class="inline-flex w-full items-center justify-center rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">
                 Process image
             </button>
-            <p class="mt-2 text-xs text-slate-500">The button will be enabled once the backend for this feature is implemented.</p>
+            <p class="mt-2 text-xs text-slate-500">The button will be enabled for real once the backend for this feature is implemented.</p>
         </div>
     </form>
+</div>
 
-    <aside class="lg:col-span-2">
-        <div class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
-            <h2 class="text-sm font-semibold text-slate-900">Result preview</h2>
+<dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-description"
+        class="w-full max-w-sm bg-transparent p-0 backdrop:bg-slate-900/60">
+    <div class="rounded-2xl bg-white p-8 text-center shadow-xl">
+        <div class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900" aria-hidden="true"></div>
+        <h2 id="progress-title" class="mt-4 text-base font-semibold text-slate-900">Processing image&hellip;</h2>
+        <p id="progress-description" class="mt-1 text-sm text-slate-500">This usually takes a moment.</p>
+    </div>
+</dialog>
 
-            <div class="mt-4 space-y-4">
-                <div>
-                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                        {% if feature.inputs|length > 1 %}Original images{% else %}Original{% endif %}
-                    </p>
-                    <div class="mt-2 flex h-32 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400">
-                        No image selected
-                    </div>
-                </div>
-                <div>
-                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Processed</p>
-                    <div class="mt-2 flex h-32 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400">
-                        Result will appear here
-                    </div>
-                </div>
+<dialog id="result-dialog" aria-labelledby="result-title" class="w-full max-w-none bg-transparent p-0 backdrop:bg-slate-900/70">
+    <div class="mx-auto flex max-h-[92vh] w-[min(96vw,80rem)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 id="result-title" class="text-base font-semibold text-slate-900">{{ feature.name }} result</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Static preview &mdash; the processed panel will be wired up later.</p>
             </div>
-
-            <button type="button" disabled
-                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-400">
-                Download result
+            <button type="button" data-result-close
+                    class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                Close
             </button>
         </div>
-    </aside>
-</div>
+
+        <div class="grid flex-1 gap-6 overflow-y-auto p-6 lg:grid-cols-2">
+            <section aria-labelledby="original-title">
+                <h3 id="original-title" class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {% if feature.inputs|length > 1 %}Original images{% else %}Original{% endif %}
+                </h3>
+                <div class="mt-3 space-y-4">
+                    {% for input_label in feature.inputs %}
+                    <figure>
+                        <figcaption class="text-xs font-medium text-slate-500">{{ input_label }}</figcaption>
+                        <img data-preview-image="{{ forloop.counter }}" alt="" class="mt-2 hidden max-h-[35vh] w-full rounded-lg border border-slate-200 bg-slate-50 object-contain">
+                        <div data-preview-placeholder="{{ forloop.counter }}"
+                             class="mt-2 flex h-40 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400">
+                            No image selected
+                        </div>
+                    </figure>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section aria-labelledby="processed-title">
+                <h3 id="processed-title" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Processed</h3>
+                <div class="mt-3 flex min-h-48 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-400">
+                    Processed output will appear here once the algorithm is implemented.
+                </div>
+            </section>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 px-6 py-4">
+            <button type="button" disabled
+                    class="rounded-md border border-slate-300 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-400">
+                Download result
+            </button>
+            <button type="button" data-result-close
+                    class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                Close
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<script src="{% static 'web/js/feature-preview.js' %}" defer></script>
 {% endblock %}

@@ -65,14 +65,14 @@ Multipart fields:
 
 The 2 MiB limit applies to each image independently.
 
-### Proposed ORB request
+### ORB request
 
   Field               Type   Required
   ------------------- ------ ----------
   `reference_image`   File   Yes
   `query_image`       File   Yes
 
-This two-upload contract is pending owner confirmation.
+Both images are validated independently against the same upload limits.
 
 ## Successful response options
 

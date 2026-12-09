@@ -93,14 +93,11 @@ that I can explore a range of computer-vision techniques.
 **Acceptance criteria** - One algorithm is available for each of the
 ten categories. - Each algorithm has tests and a short explanation.
 
-### US-011: Compare two images with ORB (proposed)
+### US-011: Compare two images with ORB
 
 As a learner, I want to compare features between two images so that I
 can observe keypoint matching.
 
-**Acceptance criteria** - Requires reference and query images if the
-two-upload workflow is confirmed. - Handles missing descriptors and
-no-match cases. - Displays a match visualization and provides a
-download.
-
-**Status:** Pending confirmation of the two-image workflow.
+**Acceptance criteria** - Requires reference and query images. -
+Handles missing descriptors and no-match cases. - Displays a match
+visualization and provides a download.

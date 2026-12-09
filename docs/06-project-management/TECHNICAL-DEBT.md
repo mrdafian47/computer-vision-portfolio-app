@@ -11,11 +11,9 @@ defects; they are decisions or risks to resolve during implementation.
                  configured                                                   core/settings.py
                                                                               and covered by tests
 
-  TD-002         ORB input         UI/API rework risk          Medium         Confirm two
-                 workflow                                                     uploads vs
-                 unconfirmed                                                  bundled sample
-                                                                              before
-                                                                              implementation
+  TD-002         ORB input         UI/API rework risk          Resolved       Two uploaded images
+                 workflow                                                     (reference + query)
+                 confirmed                                                    implemented
 
   TD-003         Algorithm         Invalid or expensive        High           Define defaults
                  parameter ranges  operations                                 and bounds per

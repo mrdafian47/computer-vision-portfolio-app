@@ -112,15 +112,11 @@ Basic implements both of its listed features (Resize and Color Space
 Conversion). Every other category starts with one representative
 algorithm; this is not the complete original feature wishlist.
 
-### Feature-matching decision still to confirm
+### Feature-matching workflow
 
 ORB feature matching requires two images for a meaningful comparison.
-The recommended interface is: - Reference image - Query image
-
-The project owner has not explicitly selected between two user-uploaded
-images and one user image compared with a bundled sample. Do not
-silently finalize this interaction. Ask before implementing the final
-feature-matching form and endpoint contract.
+The confirmed interface is a reference image plus a query image, both
+uploaded by the visitor.
 
 ## 4. Information architecture and user flow
 
@@ -147,8 +143,7 @@ feature-matching form and endpoint contract.
 11. Visitor downloads the processed result.
 12. Server-side temporary data is released or deleted.
 
-For ORB, step 5 requires two images if the two-upload approach is
-approved.
+For ORB, step 5 requires a reference image and a query image.
 
 ## 5. Proposed directory structure
 

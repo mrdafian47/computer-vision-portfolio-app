@@ -18,6 +18,7 @@ from opencv.basic.resize import resize_image
 from opencv.contour.detection import detect_contours, draw_contours
 from opencv.detection.face import detect_faces, draw_faces
 from opencv.enhancement.clahe import apply_clahe
+from opencv.feature_matching.orb import detect_and_match_orb, draw_orb_matches
 from opencv.filter.gaussian import gaussian_blur
 from opencv.histogram.grayscale import render_grayscale_histogram
 from opencv.morphology.operations import apply_morphology
@@ -46,8 +47,9 @@ class ProcessingOutcome:
     caption: str = ""
 
 
-def process_resize(image: np.ndarray, data) -> ProcessingOutcome:
+def process_resize(images, data) -> ProcessingOutcome:
     """Resize an image to explicit or aspect-preserving dimensions."""
+    image = images["image"]
     width_raw = (data.get("width") or "").strip()
     height_raw = (data.get("height") or "").strip()
 
@@ -105,8 +107,9 @@ def process_resize(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_color_space(image: np.ndarray, data) -> ProcessingOutcome:
+def process_color_space(images, data) -> ProcessingOutcome:
     """Convert an image to the selected color space for inspection."""
+    image = images["image"]
     target = validate_choice(
         (data.get("target") or "grayscale").lower(),
         name="Target color space",
@@ -134,8 +137,9 @@ def process_color_space(image: np.ndarray, data) -> ProcessingOutcome:
     return ProcessingOutcome(image=display, caption=caption)
 
 
-def process_scaling(image: np.ndarray, data) -> ProcessingOutcome:
+def process_scaling(images, data) -> ProcessingOutcome:
     """Scale an image by validated horizontal and vertical factors."""
+    image = images["image"]
     fx = validate_float(
         data.get("fx") or "1.0",
         name="Horizontal scale",
@@ -178,8 +182,9 @@ def process_scaling(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_gaussian_filter(image: np.ndarray, data) -> ProcessingOutcome:
+def process_gaussian_filter(images, data) -> ProcessingOutcome:
     """Apply Gaussian smoothing with a validated kernel and sigma."""
+    image = images["image"]
     kernel_size = validate_odd_int(
         data.get("kernel_size") or "5",
         name="Kernel size",
@@ -204,8 +209,9 @@ def process_gaussian_filter(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_clahe(image: np.ndarray, data) -> ProcessingOutcome:
+def process_clahe(images, data) -> ProcessingOutcome:
     """Apply CLAHE with a validated clip limit and tile grid."""
+    image = images["image"]
     clip_limit = validate_float(
         data.get("clip_limit") or "2.0",
         name="Clip limit",
@@ -234,8 +240,9 @@ def process_clahe(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_gaussian_noise(image: np.ndarray, data) -> ProcessingOutcome:
+def process_gaussian_noise(images, data) -> ProcessingOutcome:
     """Add Gaussian noise with a validated mean and sigma."""
+    image = images["image"]
     mean = validate_float(
         data.get("mean") or "0",
         name="Mean",
@@ -256,8 +263,9 @@ def process_gaussian_noise(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_grayscale_histogram(image: np.ndarray, data) -> ProcessingOutcome:
+def process_grayscale_histogram(images, data) -> ProcessingOutcome:
     """Render a grayscale histogram chart with a validated bin count."""
+    image = images["image"]
     bins = validate_int(
         data.get("bins") or "256",
         name="Bins",
@@ -275,8 +283,9 @@ def process_grayscale_histogram(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_morphology(image: np.ndarray, data) -> ProcessingOutcome:
+def process_morphology(images, data) -> ProcessingOutcome:
     """Apply a validated morphological operation."""
+    image = images["image"]
     operation = validate_choice(
         (data.get("operation") or "Open").lower(),
         name="Operation",
@@ -316,8 +325,9 @@ def process_morphology(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_contour_detection(image: np.ndarray, data) -> ProcessingOutcome:
+def process_contour_detection(images, data) -> ProcessingOutcome:
     """Detect and draw contours with validated parameters."""
+    image = images["image"]
     threshold = validate_int(
         data.get("threshold") or "127",
         name="Threshold",
@@ -354,8 +364,9 @@ def process_contour_detection(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
-def process_face_detection(image: np.ndarray, data) -> ProcessingOutcome:
+def process_face_detection(images, data) -> ProcessingOutcome:
     """Detect and outline faces with validated Haar cascade parameters."""
+    image = images["image"]
     scale_factor = validate_float(
         data.get("scale_factor") or "1.1",
         name="Scale factor",
@@ -398,6 +409,49 @@ def process_face_detection(image: np.ndarray, data) -> ProcessingOutcome:
     return ProcessingOutcome(image=annotated, caption=caption)
 
 
+def process_orb(images, data) -> ProcessingOutcome:
+    """Match ORB features between the reference and query images."""
+    n_features = validate_int(
+        data.get("n_features") or "500",
+        name="Max features",
+        minimum=100,
+        maximum=5000,
+    )
+    ratio = validate_float(
+        data.get("ratio") or "0.75",
+        name="Ratio test",
+        minimum=0.5,
+        maximum=0.9,
+    )
+
+    keypoints_reference, keypoints_query, matches = detect_and_match_orb(
+        images["reference_image"],
+        images["query_image"],
+        n_features=n_features,
+        ratio=ratio,
+    )
+    visualization = draw_orb_matches(
+        images["reference_image"],
+        images["query_image"],
+        keypoints_reference,
+        keypoints_query,
+        matches,
+    )
+
+    if matches:
+        caption = (
+            f"Matched {len(matches)} ORB feature(s) between the reference "
+            "and query images."
+        )
+    else:
+        caption = (
+            "No matching ORB features found. Try two images that share "
+            "visible content."
+        )
+
+    return ProcessingOutcome(image=visualization, caption=caption)
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
@@ -409,4 +463,5 @@ PROCESSORS = {
     ("morphology", "morphology-operations"): process_morphology,
     ("contour", "contour-detection"): process_contour_detection,
     ("detection", "face"): process_face_detection,
+    ("feature-matching", "orb"): process_orb,
 }

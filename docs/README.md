@@ -43,10 +43,8 @@ contracts. Where implementation details have not yet been confirmed,
 they are labeled **Proposed** or **TBD** rather than presented as
 existing behavior.
 
-In particular, ORB feature matching needs two images for a true
-image-to-image comparison. The recommended two-upload workflow is
-documented as proposed and must be confirmed before its final UI/API
-behavior is implemented.
+ORB feature matching uses two uploaded images: a reference image and a
+query image.
 
 Update the relevant documents when product decisions, routes, processing
 behavior, limits, or architecture change. Keep `AGENTS.md`, root

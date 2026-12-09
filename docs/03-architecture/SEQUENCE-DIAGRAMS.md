@@ -67,7 +67,7 @@ sequenceDiagram
     Django->>Temp: Cleanup in finally block
 ```
 
-## 4. ORB image matching (proposed)
+## 4. ORB image matching
 
 ``` mermaid
 sequenceDiagram
@@ -92,5 +92,4 @@ sequenceDiagram
     end
 ```
 
-The ORB sequence assumes the proposed two-upload workflow. Confirm it
-before finalizing the UI and endpoint.
+Both images are validated independently before matching.

@@ -2,7 +2,12 @@ from django.test import TestCase
 from django.urls import reverse
 
 from ..catalog import CATEGORIES
-from .fixtures import uploaded_bytes, uploaded_image, uploaded_shape_image
+from .fixtures import (
+    uploaded_bytes,
+    uploaded_image,
+    uploaded_shape_image,
+    uploaded_texture_image,
+)
 
 
 def process_url(category_slug, feature_slug):
@@ -510,6 +515,74 @@ class ProcessFeatureTests(TestCase):
         response = self.client.post(
             process_url("detection", "face"),
             {"image": uploaded_image(), "min_neighbors": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_orb_matching_with_two_images(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {
+                "reference_image": uploaded_texture_image(),
+                "query_image": uploaded_texture_image(),
+                "n_features": "500",
+                "ratio": "0.75",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Matched", response.context["result"]["caption"])
+        self.assertEqual(
+            len(response.context["result"]["original_images"]), 2
+        )
+
+    def test_orb_requires_second_image(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {"reference_image": uploaded_texture_image()},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("query_image", response.context["errors"])
+
+    def test_orb_rejects_invalid_second_image(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {
+                "reference_image": uploaded_texture_image(),
+                "query_image": uploaded_bytes("bad.png", b"not an image"),
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("query_image", response.context["errors"])
+
+    def test_orb_rejects_out_of_range_n_features(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {
+                "reference_image": uploaded_texture_image(),
+                "query_image": uploaded_texture_image(),
+                "n_features": "0",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_orb_rejects_out_of_range_ratio(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {
+                "reference_image": uploaded_texture_image(),
+                "query_image": uploaded_texture_image(),
+                "ratio": "1.0",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_orb_rejects_non_numeric_parameter(self):
+        response = self.client.post(
+            process_url("feature-matching", "orb"),
+            {
+                "reference_image": uploaded_texture_image(),
+                "query_image": uploaded_texture_image(),
+                "n_features": "abc",
+            },
         )
         self.assertEqual(response.status_code, 400)
 

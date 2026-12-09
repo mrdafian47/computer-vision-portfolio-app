@@ -41,3 +41,10 @@ def uploaded_shape_image(name="shapes.png", width=64, height=48):
     image = np.zeros((height, width, 3), dtype=np.uint8)
     image[10:30, 10:30] = 255
     return SimpleUploadedFile(name, encode_image(image), content_type="image/png")
+
+
+def uploaded_texture_image(name="texture.png", width=128, height=96, seed=0):
+    """Return an upload containing deterministic random texture."""
+    rng = np.random.default_rng(seed)
+    image = rng.integers(0, 256, size=(height, width, 3), dtype=np.uint8)
+    return SimpleUploadedFile(name, encode_image(image), content_type="image/png")

@@ -80,15 +80,20 @@ def process_feature(request, category_slug, feature_slug):
     result = None
     status = 200
 
-    try:
-        decoded = decode_image_upload(request.FILES.get("image"))
-    except ImageValidationError as exc:
-        errors["image"] = str(exc)
-        decoded = None
-
-    if decoded is not None:
+    images = {}
+    for input_spec in feature["inputs"]:
         try:
-            outcome = processor(decoded.array, request.POST)
+            decoded = decode_image_upload(
+                request.FILES.get(input_spec["name"])
+            )
+        except ImageValidationError as exc:
+            errors[input_spec["name"]] = f"{input_spec['label']}: {exc}"
+        else:
+            images[input_spec["name"]] = decoded.array
+
+    if not errors:
+        try:
+            outcome = processor(images, request.POST)
         except ParameterValidationError as exc:
             errors["params"] = str(exc)
         except Exception:
@@ -104,7 +109,13 @@ def process_feature(request, category_slug, feature_slug):
             status = 500
         else:
             result = {
-                "original_uri": png_data_uri(decoded.array),
+                "original_images": [
+                    {
+                        "label": input_spec["label"],
+                        "uri": png_data_uri(images[input_spec["name"]]),
+                    }
+                    for input_spec in feature["inputs"]
+                ],
                 "processed_uri": png_data_uri(outcome.image),
                 "download_name": (
                     f"{feature_slug}-{timezone.now():%Y%m%d-%H%M%S}.png"

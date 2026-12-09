@@ -78,7 +78,8 @@ of practical techniques.
   Detection               Haar Cascade Face       One image
                           Detection               
 
-  Feature Matching        ORB Feature Matching    Two images, proposed
+  Feature Matching        ORB Feature Matching    Two images (reference
+                                                  and query)
 
   Morphology              Morphological           One image and
                           Operations              operation/settings
@@ -129,8 +130,8 @@ instructions work in a clean Python virtual environment.
   -----------------------------------------------------------------------
   Decision                            Status
   ----------------------------------- -----------------------------------
-  ORB: two uploaded images or one     Owner confirmation required; two
-  image plus bundled sample           uploads recommended
+  ORB: two uploaded images or one     Resolved: two uploaded images
+  image plus bundled sample           (reference + query)
 
   Maximum image dimensions / pixel    Resolved: 4096x4096 px and
   count                               8,000,000 pixels

@@ -54,7 +54,7 @@ defined in `TEST-CASE.md`.
   FR-020                  Responsive layout       TC-022
 
   FR-021                  ORB two-image flow      TC-023, TC-024
-                          (pending)               
+                          
 
   FR-022                  Grayscale histogram     TC-025
 
@@ -91,6 +91,6 @@ defined in `TEST-CASE.md`.
 
 -   Add test IDs when requirements or tests are expanded.
 -   A requirement without a test is not considered verified.
--   ORB tests remain conditional until the input workflow is confirmed.
+-   ORB tests cover the confirmed two-image reference/query workflow.
 -   Manual visual checks supplement automated tests for responsive
     layout and accessibility.

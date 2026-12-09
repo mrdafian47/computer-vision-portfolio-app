@@ -58,10 +58,8 @@ Portfolio App MVP.
                                       processed image.
 
   BR-012                              Feature matching compares two
-                                      images. The proposed workflow is
-                                      reference image plus query image;
-                                      final interaction remains subject
-                                      to owner confirmation.
+                                      images: a reference image and a
+                                      query image.
 
   BR-013                              No user image history, gallery, or
                                       account-based persistence is

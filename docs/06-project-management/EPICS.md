@@ -39,7 +39,7 @@ Acceptance: Invalid input is rejected server-side without processing.
 Stories: - Implement resize. - Implement contour detection. - Implement
 grayscale histogram. - Implement Gaussian noise. - Implement Gaussian
 blur. - Implement CLAHE. - Implement Haar Cascade detection. - Implement
-ORB matching after workflow confirmation. - Implement morphology. -
+ORB matching. - Implement morphology. -
 Implement image scaling.
 
 Acceptance: Each algorithm has documented inputs, validated parameters,

@@ -55,7 +55,7 @@ def _feature(
         "icon": icon,
         "description": description,
         "params": params or [],
-        "inputs": inputs or ["Image"],
+        "inputs": inputs or [{"name": "image", "label": "Image"}],
         "implemented": implemented,
     }
 
@@ -295,7 +295,10 @@ CATEGORIES = [
                 "orb",
                 "ORB",
                 "Fast oriented keypoint detection and matching.",
-                inputs=["Reference image", "Query image"],
+                inputs=[
+                    {"name": "reference_image", "label": "Reference image"},
+                    {"name": "query_image", "label": "Query image"},
+                ],
                 params=[
                     {
                         "name": "n_features",
@@ -316,13 +319,17 @@ CATEGORIES = [
                         "step": 0.05,
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "SIFT",
                 "sift",
                 "SFT",
                 "Scale-invariant keypoint detection and matching.",
-                inputs=["Reference image", "Query image"],
+                inputs=[
+                    {"name": "reference_image", "label": "Reference image"},
+                    {"name": "query_image", "label": "Query image"},
+                ],
                 params=[
                     {
                         "name": "n_features",

@@ -92,8 +92,8 @@ images.
                                              wide viewports     remain usable
 
   TC-023            ORB missing second image Submit only one    Controlled validation error
-                                             image to proposed  
-                                             two-image flow     
+                                             image to the two-image   
+                                             flow                    
 
   TC-024            ORB no descriptors       Submit unsuitable  Controlled no-match result;
                                              but valid image    no crash

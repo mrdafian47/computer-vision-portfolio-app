@@ -83,10 +83,7 @@ proposed selection is:
 Treat this list as the MVP starting scope. Do not add every originally
 brainstormed algorithm unless requested.
 
-ORB matching needs two images. The proposed workflow is reference
-image + query image, but this detail was not explicitly confirmed by the
-project owner. Keep it configurable and ask before locking the UI/API
-contract.
+ORB matching needs two images: a reference image and a query image.
 
 ## Upload, validation, and privacy requirements
 

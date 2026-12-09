@@ -96,11 +96,10 @@ Each requirement has a stable ID for traceability.
                           responsive layouts for   
                           mobile and desktop.      
 
-  FR-021                  The system shall support Pending
+  FR-021                  The system shall support Must
                           ORB feature matching     
-                          with two images if the   
-                          proposed two-upload      
-                          workflow is approved.    
+                          with two uploaded images 
+                          (reference and query).   
 
   FR-022                  The system shall provide Must
                           a grayscale histogram    

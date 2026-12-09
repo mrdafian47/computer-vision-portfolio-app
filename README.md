@@ -12,8 +12,9 @@ output.
 **Stage:** MVP in progress. Basic (Resize and Color Space Conversion),
 Transformation (Scaling), Filter (Gaussian Filter), Enhancement (CLAHE),
 Noise (Gaussian Noise), Histogram (Grayscale Histogram), Morphology
-(Morphology Operations), Contour (Contour Detection), and Detection
-(Face) are implemented; the remaining features are planned.
+(Morphology Operations), Contour (Contour Detection), Detection (Face),
+and Feature Matching (ORB) are implemented; the remaining features are
+planned.
 
 The MVP starts with one representative algorithm per category. See
 [`DESIGN.md`](DESIGN.md) for the product and architecture specification
@@ -49,9 +50,7 @@ deployment are deferred until after the MVP.
   Noise              Gaussian Noise, Salt & Pepper Noise, Poisson Noise
   Transformation     Scaling, Rotation, Translation
 
-ORB matching requires two images. The proposed workflow is a reference
-image and a query image, but the exact upload interaction remains to be
-confirmed before implementation.
+ORB matching requires two images: a reference image and a query image.
 
 ## Project structure
 

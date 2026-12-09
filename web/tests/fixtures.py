@@ -34,3 +34,10 @@ def uploaded_image(
 def uploaded_bytes(name="test.png", data=b"", content_type="image/png"):
     """Return a ``SimpleUploadedFile`` with arbitrary bytes."""
     return SimpleUploadedFile(name, data, content_type=content_type)
+
+
+def uploaded_shape_image(name="shapes.png", width=64, height=48):
+    """Return an upload containing a bright square on a black background."""
+    image = np.zeros((height, width, 3), dtype=np.uint8)
+    image[10:30, 10:30] = 255
+    return SimpleUploadedFile(name, encode_image(image), content_type="image/png")

@@ -152,6 +152,7 @@ CATEGORIES = [
                         "step": 1,
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Contour Drawing",

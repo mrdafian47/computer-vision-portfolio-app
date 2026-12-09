@@ -15,6 +15,7 @@ from django.conf import settings
 
 from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
+from opencv.contour.detection import detect_contours, draw_contours
 from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
 from opencv.histogram.grayscale import render_grayscale_histogram
@@ -314,6 +315,44 @@ def process_morphology(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_contour_detection(image: np.ndarray, data) -> ProcessingOutcome:
+    """Detect and draw contours with validated parameters."""
+    threshold = validate_int(
+        data.get("threshold") or "127",
+        name="Threshold",
+        minimum=0,
+        maximum=255,
+    )
+    retrieval = validate_choice(
+        (data.get("retrieval") or "External").lower(),
+        name="Retrieval mode",
+        allowed=("external", "list", "tree"),
+    )
+    min_area = validate_int(
+        data.get("min_area") or "0",
+        name="Minimum area",
+        minimum=0,
+        maximum=100000,
+    )
+
+    contours = detect_contours(
+        image,
+        threshold=threshold,
+        retrieval=retrieval,
+        min_area=min_area,
+    )
+    annotated = draw_contours(image, contours)
+
+    return ProcessingOutcome(
+        image=annotated,
+        caption=(
+            f"Detected {len(contours)} contour(s) with threshold "
+            f"{threshold}, {retrieval} retrieval, and minimum area "
+            f"{min_area} px."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
@@ -323,4 +362,5 @@ PROCESSORS = {
     ("noise", "gaussian-noise"): process_gaussian_noise,
     ("histogram", "grayscale-histogram"): process_grayscale_histogram,
     ("morphology", "morphology-operations"): process_morphology,
+    ("contour", "contour-detection"): process_contour_detection,
 }

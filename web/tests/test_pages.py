@@ -96,6 +96,6 @@ class FeaturePageTests(TestCase):
 
     def test_planned_feature_shows_planned_badge(self):
         response = self.client.get(
-            reverse("web:feature", args=["contour", "contour-detection"])
+            reverse("web:feature", args=["feature-matching", "sift"])
         )
         self.assertContains(response, "Planned")

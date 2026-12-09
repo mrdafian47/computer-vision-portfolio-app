@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from ..catalog import CATEGORIES
-from .fixtures import uploaded_bytes, uploaded_image
+from .fixtures import uploaded_bytes, uploaded_image, uploaded_shape_image
 
 
 def process_url(category_slug, feature_slug):
@@ -126,7 +126,7 @@ class ProcessFeatureTests(TestCase):
 
     def test_unimplemented_feature_returns_404(self):
         response = self.client.post(
-            process_url("contour", "contour-detection"),
+            process_url("feature-matching", "sift"),
             {"image": uploaded_image()},
         )
         self.assertEqual(response.status_code, 404)
@@ -419,6 +419,63 @@ class ProcessFeatureTests(TestCase):
                     {"image": uploaded_image(), "iterations": iterations},
                 )
                 self.assertEqual(response.status_code, 400)
+
+    def test_contour_detection_with_parameters(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {
+                "image": uploaded_shape_image(),
+                "threshold": "127",
+                "retrieval": "External",
+                "min_area": "0",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Detected 1 contour", response.context["result"]["caption"])
+
+    def test_contour_detection_min_area_filters_result(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image(), "min_area": "1000"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Detected 0 contour", response.context["result"]["caption"])
+
+    def test_contour_detection_defaults(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Detected 1 contour", response.context["result"]["caption"])
+
+    def test_contour_detection_rejects_invalid_threshold(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image(), "threshold": "300"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_contour_detection_rejects_unknown_retrieval(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image(), "retrieval": "bogus"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_contour_detection_rejects_negative_min_area(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image(), "min_area": "-1"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_contour_detection_rejects_non_numeric_threshold(self):
+        response = self.client.post(
+            process_url("contour", "contour-detection"),
+            {"image": uploaded_shape_image(), "threshold": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
 
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:

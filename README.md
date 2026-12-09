@@ -11,8 +11,8 @@ output.
 
 **Stage:** MVP in progress. Basic (Resize and Color Space Conversion),
 Transformation (Scaling), Filter (Gaussian Filter), Enhancement (CLAHE),
-and Noise (Gaussian Noise) are implemented; the remaining features are
-planned.
+Noise (Gaussian Noise), and Histogram (Grayscale Histogram) are
+implemented; the remaining features are planned.
 
 The MVP starts with one representative algorithm per category. See
 [`DESIGN.md`](DESIGN.md) for the product and architecture specification

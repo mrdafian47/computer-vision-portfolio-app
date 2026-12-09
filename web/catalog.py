@@ -468,6 +468,7 @@ CATEGORIES = [
                         "step": 16,
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Color Histogram",

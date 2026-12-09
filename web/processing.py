@@ -17,6 +17,7 @@ from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
 from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
+from opencv.histogram.grayscale import render_grayscale_histogram
 from opencv.noise.gaussian import add_gaussian_noise
 from opencv.transformation.scaling import scale_image
 
@@ -252,6 +253,25 @@ def process_gaussian_noise(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_grayscale_histogram(image: np.ndarray, data) -> ProcessingOutcome:
+    """Render a grayscale histogram chart with a validated bin count."""
+    bins = validate_int(
+        data.get("bins") or "256",
+        name="Bins",
+        minimum=16,
+        maximum=256,
+    )
+
+    chart = render_grayscale_histogram(image, bins=bins)
+    return ProcessingOutcome(
+        image=chart,
+        caption=(
+            f"Grayscale histogram with {bins} bins. "
+            "X is pixel intensity (0-255), Y is frequency."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
@@ -259,4 +279,5 @@ PROCESSORS = {
     ("filter", "gaussian-filter"): process_gaussian_filter,
     ("enhancement", "clahe"): process_clahe,
     ("noise", "gaussian-noise"): process_gaussian_noise,
+    ("histogram", "grayscale-histogram"): process_grayscale_histogram,
 }

@@ -321,6 +321,38 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_grayscale_histogram_with_bins(self):
+        response = self.client.post(
+            process_url("histogram", "grayscale-histogram"),
+            {"image": uploaded_image(), "bins": "64"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("64 bins", response.context["result"]["caption"])
+
+    def test_grayscale_histogram_defaults_to_256_bins(self):
+        response = self.client.post(
+            process_url("histogram", "grayscale-histogram"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("256 bins", response.context["result"]["caption"])
+
+    def test_grayscale_histogram_rejects_out_of_range_bins(self):
+        for bins in ("8", "300"):
+            with self.subTest(bins=bins):
+                response = self.client.post(
+                    process_url("histogram", "grayscale-histogram"),
+                    {"image": uploaded_image(), "bins": bins},
+                )
+                self.assertEqual(response.status_code, 400)
+
+    def test_grayscale_histogram_rejects_non_numeric_bins(self):
+        response = self.client.post(
+            process_url("histogram", "grayscale-histogram"),
+            {"image": uploaded_image(), "bins": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

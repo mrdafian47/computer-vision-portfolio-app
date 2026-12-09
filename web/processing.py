@@ -17,6 +17,7 @@ from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
 from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
+from opencv.noise.gaussian import add_gaussian_noise
 from opencv.transformation.scaling import scale_image
 
 from .imaging import ImageValidationError, validate_dimensions
@@ -229,10 +230,33 @@ def process_clahe(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_gaussian_noise(image: np.ndarray, data) -> ProcessingOutcome:
+    """Add Gaussian noise with a validated mean and sigma."""
+    mean = validate_float(
+        data.get("mean") or "0",
+        name="Mean",
+        minimum=-50,
+        maximum=50,
+    )
+    sigma = validate_float(
+        data.get("sigma") or "25",
+        name="Sigma",
+        minimum=0,
+        maximum=100,
+    )
+
+    noisy = add_gaussian_noise(image, mean=mean, sigma=sigma)
+    return ProcessingOutcome(
+        image=noisy,
+        caption=f"Gaussian noise with mean {mean:g} and sigma {sigma:g}.",
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
     ("transformation", "scaling"): process_scaling,
     ("filter", "gaussian-filter"): process_gaussian_filter,
     ("enhancement", "clahe"): process_clahe,
+    ("noise", "gaussian-noise"): process_gaussian_noise,
 }

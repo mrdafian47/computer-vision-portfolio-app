@@ -280,6 +280,47 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_gaussian_noise_with_mean_and_sigma(self):
+        response = self.client.post(
+            process_url("noise", "gaussian-noise"),
+            {"image": uploaded_image(), "mean": "10", "sigma": "30"},
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("mean 10", caption)
+        self.assertIn("sigma 30", caption)
+
+    def test_gaussian_noise_defaults(self):
+        response = self.client.post(
+            process_url("noise", "gaussian-noise"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("mean 0", caption)
+        self.assertIn("sigma 25", caption)
+
+    def test_gaussian_noise_rejects_out_of_range_sigma(self):
+        response = self.client.post(
+            process_url("noise", "gaussian-noise"),
+            {"image": uploaded_image(), "sigma": "101"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_gaussian_noise_rejects_out_of_range_mean(self):
+        response = self.client.post(
+            process_url("noise", "gaussian-noise"),
+            {"image": uploaded_image(), "mean": "-51"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_gaussian_noise_rejects_non_numeric_parameter(self):
+        response = self.client.post(
+            process_url("noise", "gaussian-noise"),
+            {"image": uploaded_image(), "sigma": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

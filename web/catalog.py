@@ -569,6 +569,7 @@ CATEGORIES = [
                         "step": 1,
                     },
                 ],
+                implemented=True,
             ),
             _feature(
                 "Salt & Pepper Noise",

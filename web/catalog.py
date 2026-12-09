@@ -537,6 +537,7 @@ CATEGORIES = [
                         "step": 1,
                     },
                 ],
+                implemented=True,
             ),
         ],
     },

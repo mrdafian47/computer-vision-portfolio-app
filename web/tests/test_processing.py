@@ -353,6 +353,73 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_morphology_with_parameters(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {
+                "image": uploaded_image(),
+                "operation": "Erode",
+                "kernel_shape": "Ellipse",
+                "kernel_size": "3",
+                "iterations": "2",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("Erode", caption)
+        self.assertIn("3x3", caption)
+        self.assertIn("ellipse", caption)
+        self.assertIn("2 iteration", caption)
+
+    def test_morphology_defaults(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        caption = response.context["result"]["caption"]
+        self.assertIn("Open", caption)
+        self.assertIn("5x5", caption)
+        self.assertIn("rectangle", caption)
+        self.assertIn("1 iteration", caption)
+
+    def test_morphology_rejects_even_kernel(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {"image": uploaded_image(), "kernel_size": "4"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_morphology_rejects_out_of_range_kernel(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {"image": uploaded_image(), "kernel_size": "33"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_morphology_rejects_unknown_operation(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {"image": uploaded_image(), "operation": "bogus"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_morphology_rejects_unknown_kernel_shape(self):
+        response = self.client.post(
+            process_url("morphology", "morphology-operations"),
+            {"image": uploaded_image(), "kernel_shape": "bogus"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_morphology_rejects_out_of_range_iterations(self):
+        for iterations in ("0", "11"):
+            with self.subTest(iterations=iterations):
+                response = self.client.post(
+                    process_url("morphology", "morphology-operations"),
+                    {"image": uploaded_image(), "iterations": iterations},
+                )
+                self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:

@@ -18,6 +18,7 @@ from opencv.basic.resize import resize_image
 from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
 from opencv.histogram.grayscale import render_grayscale_histogram
+from opencv.morphology.operations import apply_morphology
 from opencv.noise.gaussian import add_gaussian_noise
 from opencv.transformation.scaling import scale_image
 
@@ -272,6 +273,47 @@ def process_grayscale_histogram(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_morphology(image: np.ndarray, data) -> ProcessingOutcome:
+    """Apply a validated morphological operation."""
+    operation = validate_choice(
+        (data.get("operation") or "Open").lower(),
+        name="Operation",
+        allowed=("erode", "dilate", "open", "close"),
+    )
+    kernel_shape = validate_choice(
+        (data.get("kernel_shape") or "Rectangle").lower(),
+        name="Kernel shape",
+        allowed=("rectangle", "ellipse", "cross"),
+    )
+    kernel_size = validate_odd_int(
+        data.get("kernel_size") or "5",
+        name="Kernel size",
+        minimum=1,
+        maximum=31,
+    )
+    iterations = validate_int(
+        data.get("iterations") or "1",
+        name="Iterations",
+        minimum=1,
+        maximum=10,
+    )
+
+    morphed = apply_morphology(
+        image,
+        operation=operation,
+        kernel_shape=kernel_shape,
+        kernel_size=kernel_size,
+        iterations=iterations,
+    )
+    return ProcessingOutcome(
+        image=morphed,
+        caption=(
+            f"{operation.capitalize()} with a {kernel_size}x{kernel_size} "
+            f"{kernel_shape} kernel, {iterations} iteration(s)."
+        ),
+    )
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
@@ -280,4 +322,5 @@ PROCESSORS = {
     ("enhancement", "clahe"): process_clahe,
     ("noise", "gaussian-noise"): process_gaussian_noise,
     ("histogram", "grayscale-histogram"): process_grayscale_histogram,
+    ("morphology", "morphology-operations"): process_morphology,
 }

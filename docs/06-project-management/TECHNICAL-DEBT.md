@@ -21,11 +21,10 @@ defects; they are decisions or risks to resolve during implementation.
                  parameter ranges  operations                                 and bounds per
                  not defined                                                  algorithm
 
-  TD-004         Haar Cascade      Licensing/reproducibility   Medium         Select model,
-                 model provenance  risk                                       record
-                 not selected                                                 source/license,
-                                                                              include setup
-                                                                              instructions
+  TD-004         Haar Cascade      Licensing/reproducibility   Resolved       Model committed in
+                 model             risk                                       opencv/detection/
+                 provenance                                                   models/ with source
+                                                                              and license notes
 
   TD-005         Tailwind CLI      CDN styling is not          Low for MVP;   Adopt the Tailwind CLI
                  build deferred    production-ready            Medium before  build and document

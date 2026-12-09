@@ -12,8 +12,8 @@ output.
 **Stage:** MVP in progress. Basic (Resize and Color Space Conversion),
 Transformation (Scaling), Filter (Gaussian Filter), Enhancement (CLAHE),
 Noise (Gaussian Noise), Histogram (Grayscale Histogram), Morphology
-(Morphology Operations), and Contour (Contour Detection) are implemented;
-the remaining features are planned.
+(Morphology Operations), Contour (Contour Detection), and Detection
+(Face) are implemented; the remaining features are planned.
 
 The MVP starts with one representative algorithm per category. See
 [`DESIGN.md`](DESIGN.md) for the product and architecture specification

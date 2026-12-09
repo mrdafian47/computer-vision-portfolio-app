@@ -16,6 +16,7 @@ from django.conf import settings
 from opencv.basic.color_space import convert_color_space
 from opencv.basic.resize import resize_image
 from opencv.contour.detection import detect_contours, draw_contours
+from opencv.detection.face import detect_faces, draw_faces
 from opencv.enhancement.clahe import apply_clahe
 from opencv.filter.gaussian import gaussian_blur
 from opencv.histogram.grayscale import render_grayscale_histogram
@@ -353,6 +354,50 @@ def process_contour_detection(image: np.ndarray, data) -> ProcessingOutcome:
     )
 
 
+def process_face_detection(image: np.ndarray, data) -> ProcessingOutcome:
+    """Detect and outline faces with validated Haar cascade parameters."""
+    scale_factor = validate_float(
+        data.get("scale_factor") or "1.1",
+        name="Scale factor",
+        minimum=1.01,
+        maximum=2.0,
+    )
+    min_neighbors = validate_int(
+        data.get("min_neighbors") or "5",
+        name="Min neighbors",
+        minimum=1,
+        maximum=10,
+    )
+    min_size = validate_int(
+        data.get("min_size") or "30",
+        name="Min size",
+        minimum=10,
+        maximum=1000,
+    )
+
+    faces = detect_faces(
+        image,
+        scale_factor=scale_factor,
+        min_neighbors=min_neighbors,
+        min_size=min_size,
+    )
+    annotated = draw_faces(image, faces)
+
+    if len(faces):
+        caption = (
+            f"Detected {len(faces)} face(s) with scale factor "
+            f"{scale_factor:g}, min neighbors {min_neighbors}, and "
+            f"min size {min_size} px."
+        )
+    else:
+        caption = (
+            "No faces detected. Try a clear, front-facing photo or lower "
+            "the minimum neighbors."
+        )
+
+    return ProcessingOutcome(image=annotated, caption=caption)
+
+
 PROCESSORS = {
     ("basic", "resize"): process_resize,
     ("basic", "color-space-conversion"): process_color_space,
@@ -363,4 +408,5 @@ PROCESSORS = {
     ("histogram", "grayscale-histogram"): process_grayscale_histogram,
     ("morphology", "morphology-operations"): process_morphology,
     ("contour", "contour-detection"): process_contour_detection,
+    ("detection", "face"): process_face_detection,
 }

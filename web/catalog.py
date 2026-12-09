@@ -196,6 +196,7 @@ CATEGORIES = [
                 "FAC",
                 "Detect human faces using Haar cascades.",
                 params=_haar_params(),
+                implemented=True,
             ),
             _feature(
                 "Eye",

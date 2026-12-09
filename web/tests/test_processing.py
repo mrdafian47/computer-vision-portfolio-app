@@ -477,6 +477,42 @@ class ProcessFeatureTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_face_detection_defaults_on_blank_image(self):
+        response = self.client.post(
+            process_url("detection", "face"),
+            {"image": uploaded_image()},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("No faces detected", response.context["result"]["caption"])
+
+    def test_face_detection_rejects_invalid_scale_factor(self):
+        response = self.client.post(
+            process_url("detection", "face"),
+            {"image": uploaded_image(), "scale_factor": "1.0"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_face_detection_rejects_out_of_range_min_neighbors(self):
+        response = self.client.post(
+            process_url("detection", "face"),
+            {"image": uploaded_image(), "min_neighbors": "0"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_face_detection_rejects_out_of_range_min_size(self):
+        response = self.client.post(
+            process_url("detection", "face"),
+            {"image": uploaded_image(), "min_size": "5"},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_face_detection_rejects_non_numeric_parameter(self):
+        response = self.client.post(
+            process_url("detection", "face"),
+            {"image": uploaded_image(), "min_neighbors": "abc"},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_every_catalog_feature_has_a_reachable_page(self):
         for category in CATEGORIES:
             for feature in category["features"]:
